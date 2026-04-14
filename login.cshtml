@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – Task Manager</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Task Manager</h1>
+                <p>Sign in to your account</p>
+            </div>
+            @if (ViewBag.Error != null)
+            {
+                <p class="auth-error">@ViewBag.Error</p>
+            }
+            <form class="auth-form" method="post" action="/login">
+                <div class="auth-field">
+                    <label for="username">Username</label>
+                    <input id="username" type="text" name="username"
+                           placeholder="Enter your username"
+                           required minlength="3" maxlength="32" />
+                </div>
+                <div class="auth-field">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password"
+                           placeholder="Enter your password"
+                           required minlength="6" />
+                </div>
+                <button type="submit" class="auth-submit">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="/register">Register</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

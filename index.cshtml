@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+    <div class="page">
+        <!-- Header -->
+        <header class="header">
+            <h1>My Tasks</h1>
+            <div class="header-right">
+                <span class="username">Hello, @ViewBag.Username</span>
+                <form method="post" action="/logout" style="display:inline">
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </div>
+        </header>
+        <!-- Summary -->
+        <div class="summary">
+            <span>Total: <strong>@ViewBag.Total</strong></span>
+            <span>Active: <strong>@ViewBag.Active</strong></span>
+            <span>Completed: <strong>@ViewBag.Completed</strong></span>
+        </div>
+        <!-- Add Task Form -->
+        <form class="add-form" method="post" action="/tasks/add">
+            <input type="text" name="title"
+                   placeholder="What needs doing?"
+                   required maxlength="500" />
+            <button type="submit">Add</button>
+        </form>
+        <!-- Filter Tabs -->
+        <div class="filters">
+            <a href="/?filter=all"       class="filter-btn @(ViewBag.Filter == "all"       ? "active" : "")">All</a>
+            <a href="/?filter=active"    class="filter-btn @(ViewBag.Filter == "active"    ? "active" : "")">Active</a>
+            <a href="/?filter=completed" class="filter-btn @(ViewBag.Filter == "completed" ? "active" : "")">Completed</a>
+        </div>
+        <!-- Task List -->
+        <div class="task-list">
+            @if (!Model.Any())
+            {
+                <div class="empty">
+                    <p>No tasks found. Add one above!</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var task in Model)
+                {
+                    <div class="task-item @(task.Completed ? "completed" : "")">
+                        <!-- Complete toggle -->
+                        <form method="post" action="/tasks/complete" style="display:inline">
+                            <input type="hidden" name="id" value="@task.Id" />
+                            <button type="submit" class="check-btn @(task.Completed ? "checked" : "")">
+                                @if (task.Completed) { <span>&#10003;</span> }
+                            </button>
+                        </form>
+                        <!-- Task title -->
+                        <span class="task-title">@task.Title</span>
+                        <!-- Delete -->
+                        <form method="post" action="/tasks/delete" style="display:inline">
+                            <input type="hidden" name="id" value="@task.Id" />
+                            <button type="submit" class="delete-btn" title="Delete task">&#128465;</button>
+                        </form>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</body>
+</html>
